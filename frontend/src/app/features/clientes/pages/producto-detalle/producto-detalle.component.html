@@ -1,0 +1,93 @@
+<p-toast></p-toast>
+
+<div *ngIf="producto; else cargando" class="product-page">
+
+  <!-- Fondo decorativo -->
+  <div class="pizza-bg"></div>
+
+  <div class="product-container">
+
+    <!-- Imagen -->
+    <div class="image-section">
+
+      <img
+        [src]="producto.imagen"
+        alt="Imagen del producto"
+        class="product-image"
+      >
+
+    </div>
+
+    <!-- Información -->
+    <div class="info-section">
+
+      <span class="pizza-tag">
+        🍕 Pizza Signus Especial
+      </span>
+
+      <h1>
+        {{ producto.nombre }}
+      </h1>
+
+      <p class="description">
+        {{ producto.descripcion }}
+      </p>
+
+      <!-- Precio -->
+      <div class="price">
+        S/. {{ producto.precio }}
+      </div>
+
+      <!-- Stock -->
+      <div *ngIf="inventario" class="stock">
+
+        <i class="pi pi-check-circle"></i>
+
+        Stock disponible:
+        {{ inventario.stockActual }}
+
+      </div>
+
+      <!-- Extras -->
+      <div class="extras">
+
+        <div class="extra-item">
+          🚚 Delivery rápido
+        </div>
+
+        <div class="extra-item">
+          🧀 Ingredientes frescos
+        </div>
+
+        <div class="extra-item">
+          🔥 Recién horneada
+        </div>
+
+      </div>
+
+      <!-- Botón -->
+      <p-button
+        label="Agregar al carrito"
+        icon="pi pi-shopping-cart"
+        class="add-btn w-full"
+        [loading]="agregando"
+        (onClick)="agregarAlCarrito()">
+      </p-button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<ng-template #cargando>
+
+  <div class="loading-container">
+
+    <p class="loading-text">
+      🍕 Cargando producto...
+    </p>
+
+  </div>
+
+</ng-template>

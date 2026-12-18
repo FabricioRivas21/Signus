@@ -1,0 +1,223 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #fff8f0;
+  padding: 2rem;
+}
+
+/* TITULO */
+
+h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* TARJETA INFO */
+
+.bg-white {
+  background: white !important;
+  border-radius: 24px;
+  padding: 2rem !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  border: 1px solid rgba(254, 2, 2, 0.05);
+}
+
+/* TABLA */
+
+::ng-deep .p-table {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(253, 3, 3, 0.1);
+  border: 1px solid #ececec;
+}
+
+/* HEADER */
+
+::ng-deep .p-table thead th {
+  background: #EE3124 !important;
+  color: white !important;
+  padding: 1.2rem !important;
+  font-weight: 700;
+  border: none !important;
+}
+
+/* BODY */
+
+::ng-deep .p-table td {
+  padding: 1.2rem !important;
+  vertical-align: middle;
+}
+
+::ng-deep .p-table tbody tr:hover {
+  background: rgba(247, 17, 1, 0.05);
+}
+
+/* IMAGEN */
+
+img {
+  border-radius: 18px;
+  transition: .3s;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+/* CONTENEDOR CANTIDAD */
+
+.cantidad-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+}
+
+/* BOTON MENOS */
+
+::ng-deep .btn-minus {
+  width: 45px !important;
+  height: 45px !important;
+
+  background: white !important;
+  border: 2px solid #EE3124 !important;
+
+  color: #EE3124 !important;
+
+  border-radius: 12px !important;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CANTIDAD */
+
+.cantidad-box {
+  width: 45px;
+  height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    135deg,
+    #EE3124,
+    #ff5b4d
+  );
+
+  color: white;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(238,49,36,.3);
+}
+
+/* BOTON MAS */
+
+::ng-deep .btn-plus {
+  width: 45px !important;
+  height: 45px !important;
+
+  background: #EE3124 !important;
+  border: none !important;
+
+  color: white !important;
+
+  border-radius: 12px !important;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 4px 12px rgba(238,49,36,.3);
+}
+
+/* TACHITO */
+
+::ng-deep .btn-delete {
+  width: 45px !important;
+  height: 45px !important;
+
+  background: white !important;
+  border: 2px solid #EE3124 !important;
+
+  color: #EE3124 !important;
+
+  border-radius: 12px !important;
+}
+
+/* HOVERS */
+
+::ng-deep .btn-minus:hover {
+  background: #fff1ef !important;
+}
+
+::ng-deep .btn-plus:hover {
+  background: #c6281b !important;
+}
+
+::ng-deep .btn-delete:hover {
+  background: #EE3124 !important;
+  color: white !important;
+}
+
+/* TOTAL */
+
+.total-price {
+  color: #EE3124;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+/* BOTON CHECKOUT */
+
+.text-right .p-button {
+  padding: 1rem 2rem !important;
+
+  border-radius: 16px !important;
+
+  font-weight: 700 !important;
+
+  background: #EE3124 !important;
+
+  border: none !important;
+
+  box-shadow: 0 8px 20px rgba(238,49,36,.25);
+
+  transition: .3s;
+}
+
+.text-right .p-button:hover {
+  transform: scale(1.05);
+  background: #c6281b !important;
+}
+
+/* VACIO */
+
+.text-center {
+  background: white;
+  border-radius: 24px;
+  padding: 3rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  :host {
+    padding: 1rem;
+  }
+
+}

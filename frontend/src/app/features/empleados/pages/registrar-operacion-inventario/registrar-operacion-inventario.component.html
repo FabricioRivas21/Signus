@@ -1,0 +1,141 @@
+<p-card class="shadow-lg max-w-4xl mx-auto">
+  <ng-template pTemplate="header">
+    <h2 class="text-5xl font-extrabold text-white p-4">Registrar Operación de Inventario</h2>
+  </ng-template>
+
+  <form [formGroup]="operacionForm" (ngSubmit)="registrarOperacion()" class="space-y-4">
+    <div>
+      <label for="idEncargado" class="block text-sm font-medium text-white">ID Encargado</label>
+      <input
+        pInputText
+        id="idEncargado"
+        type="number"
+        formControlName="idEncargado"
+        class="w-full p-inputtext"
+        placeholder="ID del encargado"
+        readonly
+      />
+    </div>
+
+    <div>
+      <label for="tipoOperacion" class="block text-sm font-medium text-white">Tipo de Operación</label>
+      <p-select
+        [options]="[
+          { label: 'Entrada', value: 'ENTRADA' },
+          { label: 'Salida', value: 'SALIDA' }
+        ]"
+        formControlName="tipoOperacion"
+        placeholder="Seleccione el tipo de operación"
+        class="w-full"
+      ></p-select>
+    </div>
+
+    <div>
+      <label for="motivo" class="block text-sm font-medium text-white">Motivo</label>
+      <textarea
+        pInputTextarea
+        id="motivo"
+        formControlName="motivo"
+        rows="3"
+        class="w-full"
+        placeholder="Ingrese el motivo de la operación"
+      ></textarea>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-bold text-white">Detalles de la Operación</h3>
+      <table class="w-full border-collapse border border-gray-300">
+        <thead>
+          <tr class="bg-gray-800 text-white">
+            <th class="border border-gray-300 px-4 py-2 text-left">ID Producto</th>
+            <th class="border border-gray-300 px-4 py-2 text-left">Nombre</th>
+            <th class="border border-gray-300 px-4 py-2 text-left">Cantidad</th>
+            <th class="border border-gray-300 px-4 py-2 text-left">Acciones</th>
+          </tr>
+        </thead>
+        <tbody formArrayName="detalles">
+          <tr
+            *ngFor="let detalle of detalles.controls; let i = index"
+            [formGroupName]="i"
+            class="hover:bg-gray-50"
+          >
+            <td class="border border-gray-300 px-4 py-2">
+              <input
+                type="text"
+                formControlName="productoId"
+                placeholder="ID Producto"
+                class="w-full p-inputtext"
+                readonly
+              />
+            </td>
+            <td class="border border-gray-300 px-4 py-2">
+              <input
+                type="text"
+                formControlName="productoNombre"
+                placeholder="Nombre"
+                class="w-full p-inputtext"
+                readonly
+              />
+            </td>
+            <td class="border border-gray-300 px-4 py-2">
+              <input
+                type="number"
+                formControlName="cantidad"
+                placeholder="Cantidad"
+                class="w-full p-inputtext"
+              />
+            </td>
+            <td class="border border-gray-300 px-4 py-2 text-center">
+              <button
+                pButton
+                type="button"
+                class="p-button p-button-danger"
+                (click)="eliminarDetalle(i)"
+              >
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <button
+        pButton
+        type="button"
+        class="p-button p-button-secondary mt-2"
+        (click)="agregarDetalle()"
+      >
+        Agregar Detalle
+      </button>
+    </div>
+    <button
+      pButton
+      type="submit"
+      class="p-button p-button-success w-full mt-4"
+    >
+      Registrar Operación
+    </button>
+  </form>
+</p-card>
+<p-dialog
+  [(visible)]="mostrarModalProductos"
+  header="Seleccionar Producto"
+  [modal]="true"
+  [closable]="true"
+>
+  <div class="space-y-2">
+    <div *ngFor="let producto of productos" class="flex items-center gap-4">
+      <span class="w-1/2">{{ producto.nombre }}</span>
+      <span class="w-1/4">{{ producto.precio | currency:'S/.':'symbol':'1.2-2' }}</span>
+      <button
+        pButton
+        type="button"
+        class="p-button p-button-success"
+        (click)="seleccionarProducto(producto)"
+      >
+        Seleccionar
+      </button>
+    </div>
+  </div>
+</p-dialog>
+
+<p-toast></p-toast>

@@ -1,0 +1,441 @@
+:host {
+  display: block;
+  background: #fff8f0;
+  min-height: 100vh;
+}
+
+/* HERO */
+
+.hero-section {
+  height: 70vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  background:
+    linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+    url('https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1600&auto=format&fit=crop');
+
+  background-size: cover;
+  background-position: center;
+
+  margin-bottom: 3rem;
+
+  position: relative;
+}
+
+.hero-content {
+  color: rgb(255, 255, 255);
+  z-index: 10;
+  padding: 2rem;
+}
+
+.hero-content h1 {
+  font-size: 5rem;
+  font-weight: 800;
+
+  margin-bottom: 1rem;
+
+  animation: fadeUp 1s ease;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+
+  max-width: 700px;
+
+  line-height: 1.7;
+
+  margin: auto;
+  margin-bottom: 2rem;
+
+  animation: fadeUp 1.3s ease;
+}
+
+/* BOTONES */
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+
+  flex-wrap: wrap;
+}
+
+.order-btn {
+  background: #EE3124;
+  color: white;
+
+  border: none;
+
+  padding: 1rem 2rem;
+
+  border-radius: 14px;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .3s ease;
+}
+
+.order-btn:hover {
+  background: #c6281b;
+  transform: scale(1.05);
+}
+
+.promo-btn {
+  background: #EE3124;
+  color: rgb(255, 255, 255);
+
+ border: none;
+
+  padding: 1rem 2rem;
+
+  border-radius: 14px;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .3s ease;
+}
+
+.promo-btn:hover {
+  background: #c6281b;
+  transform: scale(1.05);
+}
+
+/* PIZZAS CAYENDO */
+
+.falling-pizzas {
+  position: fixed;
+
+  width: 100%;
+  height: 100%;
+
+  top: 0;
+  left: 0;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+.falling-pizzas span {
+  position: absolute;
+
+  display: block;
+
+  font-size: 40px;
+
+  top: -100px;
+
+  animation: fall linear infinite;
+}
+
+.falling-pizzas span:nth-child(1) {
+  left: 10%;
+  animation-duration: 10s;
+}
+
+.falling-pizzas span:nth-child(2) {
+  left: 20%;
+  animation-duration: 14s;
+}
+
+.falling-pizzas span:nth-child(3) {
+  left: 35%;
+  animation-duration: 12s;
+}
+
+.falling-pizzas span:nth-child(4) {
+  left: 50%;
+  animation-duration: 16s;
+}
+
+.falling-pizzas span:nth-child(5) {
+  left: 65%;
+  animation-duration: 13s;
+}
+
+.falling-pizzas span:nth-child(6) {
+  left: 75%;
+  animation-duration: 11s;
+}
+
+.falling-pizzas span:nth-child(7) {
+  left: 85%;
+  animation-duration: 15s;
+}
+
+.falling-pizzas span:nth-child(8) {
+  left: 95%;
+  animation-duration: 18s;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100px) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(120vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* CARDS */
+
+::ng-deep .p-card {
+  border-radius: 22px !important;
+
+  overflow: hidden;
+
+  transition: all .35s ease;
+
+  background: white;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,.12);
+}
+
+::ng-deep .p-card:hover {
+  transform: translateY(-10px);
+
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+::ng-deep .p-card img {
+  transition: transform .4s ease;
+}
+
+::ng-deep .p-card:hover img {
+  transform: scale(1.08);
+}
+
+/* BOTÓN CARD */
+
+::ng-deep .p-button {
+  background: #EE3124 !important;
+  border: none !important;
+
+  border-radius: 12px !important;
+
+  font-weight: 700;
+
+  transition: all .3s ease;
+}
+
+::ng-deep .p-button:hover {
+  background: #c6281b !important;
+
+  transform: scale(1.03);
+}
+
+/* ANIMACIÓN */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* PROMOS */
+
+.promos-section {
+  padding: 5rem 2rem;
+
+  background: #fff8f0;
+}
+
+.promo-title {
+  text-align: center;
+
+  font-size: 3rem;
+
+  font-weight: 800;
+
+  color: #111;
+
+  margin-bottom: 3rem;
+}
+
+/* GRID */
+
+.promo-grid {
+  max-width: 1300px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+
+  gap: 2rem;
+}
+
+/* CARD */
+
+.promo-card {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 32px;
+
+  min-height: 320px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 2.5rem;
+
+  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+
+  transition: all .4s ease;
+}
+
+.promo-card:hover {
+  transform: translateY(-8px);
+}
+
+/* COLORES */
+
+.promo-card.red {
+  background:
+    linear-gradient(135deg, #EE3124, #ff5a4f);
+}
+
+.promo-card.dark {
+  background:
+    linear-gradient(135deg, #111111, #2b2b2b);
+}
+
+/* TEXTO */
+
+.promo-text {
+  position: relative;
+
+  z-index: 2;
+
+  max-width: 60%;
+}
+
+.promo-badge {
+  display: inline-block;
+
+  background: white;
+
+  color: #ff1100;
+
+  padding: .4rem 1rem;
+
+  border-radius: 999px;
+
+  font-size: .8rem;
+
+  font-weight: 700;
+
+  margin-bottom: 1rem;
+}
+
+.promo-text h3 {
+  font-size: 2rem;
+
+  font-weight: 800;
+
+  color: white;
+
+  margin-bottom: 1rem;
+}
+
+.promo-text p {
+  color: rgba(255,255,255,.9);
+
+  line-height: 1.7;
+
+  margin-bottom: 1.5rem;
+}
+
+/* BOTÓN */
+
+.promo-text button {
+  background: white;
+
+  color: #111;
+
+  border: none;
+
+  padding: .9rem 1.4rem;
+
+  border-radius: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all .3s ease;
+}
+
+.promo-text button:hover {
+  transform: scale(1.05);
+}
+
+/* IMAGEN */
+
+.promo-card img {
+  position: absolute;
+
+  right: -40px;
+  bottom: -20px;
+
+  width: 260px;
+  height: 260px;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  opacity: .75;
+
+  transition: all .4s ease;
+}
+
+.promo-card:hover img {
+  transform: scale(1.08) rotate(5deg);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  .promo-title {
+    font-size: 2rem;
+  }
+
+  .promo-text {
+    max-width: 100%;
+  }
+
+  .promo-card img {
+    opacity: .30;
+  }
+
+}

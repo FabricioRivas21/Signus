@@ -1,0 +1,54 @@
+<div class="falling-pizzas">
+  <span>🍕</span>
+  <span>🍅</span>
+  <span>🧀</span>
+  <span>🍕</span>
+  <span>🍅</span>
+  <span>🧀</span>
+  <span>🍕</span>
+  <span>🍅</span>
+</div>
+
+<section class="hero-section">
+  <div class="hero-content">
+    <h1>LAS MEJORES PIZZAS 🍕</h1>
+    <p>Disfruta nuestras pizzas recién horneadas con ingredientes frescos y delivery rápido.</p>
+    <div class="hero-buttons">
+      <button class="order-btn" routerLink="/catalogo">
+        Ordenar Ahora
+      </button>
+      <button class="promo-btn" (click)="scrollToPromos()">
+        Ver Promociones
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="promos-section">
+  <h2 class="promo-title">PROMOCIONES ESPECIALES 🔥</h2>
+  <div class="promo-grid">
+
+    <div class="promo-card red">
+      <div class="promo-text">
+        <span class="promo-badge">NUEVO</span>
+        <h3>2x1 en Pizzas Grandes</h3>
+        <p>Todos los martes y jueves disfruta nuestras promos familiares.</p>
+        <button>Ordenar Ahora</button>
+      </div>
+      <img src="https://delosi-pidelo.s3.amazonaws.com/pizza-hut/products/2x1-pizza-mediana-202603230441028569.jpg">
+    </div>
+
+    <div class="promo-card dark">
+      <div class="promo-text">
+        <span class="promo-badge">DELIVERY</span>
+        <h3>Delivery Gratis 🍕</h3>
+        <p>En pedidos mayores a S/. 50 recibe envío totalmente gratis.</p>
+        <button>Ver Más</button>
+      </div>
+      <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=1200&auto=format&fit=crop">
+    </div>
+
+  </div>
+</section>
+
+<p-toast></p-toast>

@@ -1,0 +1,208 @@
+<div class="employee-page">
+
+  <div class="bg-glow"></div>
+
+  <div class="welcome-banner">
+
+    <h1>
+      Bienvenido,
+      {{ empleadoActual?.nombres }}
+      👋
+    </h1>
+
+    <p>
+      Gestiona pedidos, clientes y ventas desde tu panel.
+    </p>
+
+  </div>
+
+  <p-card class="employee-card">
+
+    <ng-template pTemplate="header">
+
+      <div class="employee-header">
+
+        <div class="avatar">
+          👨‍🍳
+        </div>
+
+        <div>
+
+          <h2>
+            {{ empleadoActual?.nombres }}
+            {{ empleadoActual?.apellidos }}
+          </h2>
+
+          <span>
+            {{ empleadoActual?.rol }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </ng-template>
+
+    <div *ngIf="empleadoActual; else cargando" class="employee-info">
+
+      <div class="info-item">
+        <span>🪪 DNI</span>
+        <p>{{ empleadoActual.dni }}</p>
+      </div>
+
+      <div class="info-item">
+        <span>📧 Email</span>
+        <p>{{ empleadoActual.usuarioEmpleado?.email }}</p>
+      </div>
+
+      <div class="info-item">
+        <span>📱 Teléfono</span>
+        <p>
+          {{ empleadoActual.telefono || "No disponible" }}
+        </p>
+      </div>
+
+      <div class="info-item">
+        <span>🟢 Estado</span>
+        <p>
+          {{ empleadoActual.usuarioEmpleado?.estado }}
+        </p>
+      </div>
+
+    </div>
+
+    <ng-template #cargando>
+
+      <div class="loading">
+        🍕 Cargando información...
+      </div>
+
+    </ng-template>
+
+  </p-card>
+
+</div>
+
+
+<div class="stats-section">
+
+  <div class="stat-card red">
+
+    <div class="stat-icon">
+      🍕
+    </div>
+
+    <div>
+      <h3>145</h3>
+      <p>Pizzas Vendidas</p>
+    </div>
+
+  </div>
+
+  <div class="stat-card dark">
+
+    <div class="stat-icon">
+      💰
+    </div>
+
+    <div>
+      <h3>S/. 1,500</h3>
+      <p>Ventas del Mes</p>
+    </div>
+
+  </div>
+
+  <div class="stat-card red">
+
+    <div class="stat-icon">
+      👥
+    </div>
+
+    <div>
+      <h3>80</h3>
+      <p>Clientes</p>
+    </div>
+
+  </div>
+
+  <div class="stat-card dark">
+
+    <div class="stat-icon">
+      🚚
+    </div>
+
+    <div>
+      <h3>40</h3>
+      <p>Pedidos Activos</p>
+    </div>
+
+  </div>
+
+</div>
+
+
+<div class="orders-panel">
+
+  <h2>
+    📦 Pedidos Recientes
+  </h2>
+
+  <div class="order-item">
+
+    <div>
+      <strong>Pizza Pepperoni Familiar</strong>
+      <p>Cliente: Carlos Pérez</p>
+    </div>
+
+    <span class="status preparing">
+      Preparando
+    </span>
+
+  </div>
+
+  <div class="order-item">
+
+    <div>
+      <strong>Pizza Suprema</strong>
+      <p>Cliente: Ana Torres</p>
+    </div>
+
+    <span class="status delivery">
+      En camino
+    </span>
+
+  </div>
+
+  <div class="order-item">
+
+    <div>
+      <strong>Pizza Hawaiana</strong>
+      <p>Cliente: Luis Gómez</p>
+    </div>
+
+    <span class="status completed">
+      Entregado
+    </span>
+
+  </div>
+
+</div>
+
+
+<div class="chart-panel">
+
+  <h2>
+    📈 Ventas Semanales
+  </h2>
+
+  <div class="chart-wrapper">
+
+    <p-chart
+      type="line"
+      [data]="chartData"
+      [options]="chartOptions">
+    </p-chart>
+
+  </div>
+
+</div>

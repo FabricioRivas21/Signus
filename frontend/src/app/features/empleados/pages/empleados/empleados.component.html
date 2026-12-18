@@ -1,0 +1,193 @@
+<p-toast></p-toast>
+<p-card class="shadow-lg">
+
+  <ng-template pTemplate="header">
+
+    <div class="header-container">
+
+      <h2 class="text-5xl font-extrabold text-white p-4">
+        Gestión de Empleados
+      </h2>
+
+      <button
+        pButton
+        type="button"
+        label="Nuevo Usuario"
+        icon="pi pi-plus"
+        class="p-button-success"
+        (click)="abrirModal()">
+      </button>
+
+    </div>
+
+  </ng-template>
+
+  <!-- TABLA -->
+
+  <p-table
+    [value]="empleados"
+    [paginator]="true"
+    [rows]="5"
+    [loading]="loading"
+    [responsiveLayout]="'scroll'"
+    class="mt-4">
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Nombre Completo</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <th>Estado</th>
+        <th>Registro</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-empleado>
+
+      <tr>
+
+        <td>
+          {{ empleado.idEmpleado }}
+        </td>
+
+        <td>
+          {{ empleado.nombres }}
+          {{ empleado.apellidos }}
+        </td>
+
+        <td>
+          {{ empleado.usuarioEmpleado?.email }}
+        </td>
+
+        <td>
+
+          <span class="role-badge">
+            {{ empleado.rol }}
+          </span>
+
+        </td>
+
+        <td>
+
+          <span class="status-badge">
+            {{ empleado.usuarioEmpleado?.estado }}
+          </span>
+
+        </td>
+
+        <td>
+          {{ empleado.usuarioEmpleado?.fechaRegistro | date:'dd/MM/yyyy' }}
+        </td>
+
+      </tr>
+
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+
+      <tr>
+        <td colspan="6" class="text-center">
+          No existen empleados registrados.
+        </td>
+      </tr>
+
+    </ng-template>
+
+  </p-table>
+
+</p-card>
+
+
+<p-dialog
+  header="Crear Nuevo Usuario"
+  [(visible)]="mostrarModal"
+  [modal]="true"
+  [style]="{ width: '600px' }"
+  [draggable]="false"
+  [resizable]="false">
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label>Nombres</label>
+      <input
+        pInputText
+        [(ngModel)]="nuevoEmpleado.nombres">
+    </div>
+
+    <div class="field">
+      <label>Apellidos</label>
+      <input
+        pInputText
+        [(ngModel)]="nuevoEmpleado.apellidos">
+    </div>
+
+    <div class="field">
+      <label>DNI</label>
+      <input
+        pInputText
+        [(ngModel)]="nuevoEmpleado.dni">
+    </div>
+
+    <div class="field">
+      <label>Teléfono</label>
+      <input
+        pInputText
+        [(ngModel)]="nuevoEmpleado.telefono">
+    </div>
+
+    <div class="field full-width">
+      <label>Email</label>
+      <input
+        pInputText
+        [(ngModel)]="nuevoEmpleado.email">
+    </div>
+
+    <div class="field full-width">
+      <label>Contraseña</label>
+      <input
+        pInputText
+        type="password"
+        [(ngModel)]="nuevoEmpleado.password">
+    </div>
+
+    <div class="field full-width">
+
+      <label>Rol</label>
+
+      <select
+        [(ngModel)]="nuevoEmpleado.rol"
+        class="custom-select">
+
+        <option value="ADMIN">ADMIN</option>
+        <option value="VENTAS">VENTAS</option>
+        <option value="ALMACEN">ALMACEN</option>
+        <option value="PEDIDOS">PEDIDOS</option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <ng-template pTemplate="footer">
+
+    <button
+      pButton
+      label="Cancelar"
+      class="p-button-secondary"
+      (click)="cerrarModal()">
+    </button>
+
+    <button
+      pButton
+      label="Guardar"
+      icon="pi pi-check"
+      class="p-button-success"
+      (click)="crearEmpleado()">
+    </button>
+
+  </ng-template>
+
+</p-dialog>

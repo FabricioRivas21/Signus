@@ -1,0 +1,128 @@
+<div class="max-w-4xl mx-auto p-6">
+
+  <h1 class="text-3xl font-bold mb-4">Tu Carrito</h1>
+
+  <div class="bg-white p-4 rounded shadow mb-6" *ngIf="carrito() as c">
+    <p><strong>ID Carrito:</strong> {{ c.idCarrito }}</p>
+    <p><strong>Última modificación:</strong> {{ c.fechaModificacion | date : 'medium' }}</p>
+    <p><strong>Estado:</strong> {{ c.estado }}</p>
+  </div>
+
+  <div *ngIf="detalles().length === 0" class="text-center py-6">
+    <p class="text-gray-500 text-lg">No hay productos en tu carrito.</p>
+
+    <button
+      pButton
+      label="Ir al catálogo"
+      icon="pi pi-tag"
+      class="p-button-primary p-button-success mt-4"
+      routerLink="/catalogo">
+    </button>
+  </div>
+
+  <div *ngIf="detalles().length > 0">
+
+    <p-table [value]="detalles()">
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Producto</th>
+          <th>Imagen</th>
+          <th style="text-align:center;">Cantidad</th>
+          <th>Precio Unit.</th>
+          <th>Subtotal</th>
+          <th></th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-d>
+        <tr>
+
+          <td>{{ d.producto?.nombre }}</td>
+
+          <td>
+            <img
+              [src]="d.producto?.imagen"
+              [alt]="d.producto?.nombre"
+              class="w-24 h-24 object-cover rounded">
+          </td>
+
+          <td>
+
+            <div class="cantidad-container">
+
+              <button
+                pButton
+                icon="pi pi-minus"
+                class="btn-minus"
+                [disabled]="d.cantidad <= 1"
+                (click)="updateCantidad(d, d.cantidad - 1)">
+              </button>
+
+              <div class="cantidad-box">
+                {{ d.cantidad }}
+              </div>
+
+              <button
+                pButton
+                icon="pi pi-plus"
+                class="btn-plus"
+                (click)="updateCantidad(d, d.cantidad + 1)">
+              </button>
+
+            </div>
+
+          </td>
+
+          <td>S/. {{ d.precioUnitario }}</td>
+
+          <td>S/. {{ d.subtotal }}</td>
+
+          <td>
+
+            <button
+              pButton
+              icon="pi pi-trash"
+              class="btn-delete"
+              (click)="delete(d.idDetalle)">
+            </button>
+
+          </td>
+
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="footer">
+        <tr>
+          <td colspan="4" class="text-right font-bold">
+            Total:
+          </td>
+
+          <td class="font-bold total-price">
+            S/. {{ totalPrice() }}
+          </td>
+
+          <td></td>
+        </tr>
+      </ng-template>
+
+    </p-table>
+
+
+    <div class="text-right mt-4">
+
+      <button
+        pButton
+        label="Proceder al Pago"
+        icon="pi pi-credit-card"
+        class="p-button-success"
+        [routerLink]="['/checkout']">
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<p-toast></p-toast>

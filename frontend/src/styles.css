@@ -1,0 +1,59 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@import "primeicons/primeicons.css";
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff8f0;
+  color: #2b2b2b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --pizza-red: #d62300;
+  --pizza-dark: #111111;
+  --pizza-yellow: #ffb300;
+  --pizza-cream: #fff3e0;
+  --pizza-white: #ffffff;
+}
+
+.pizza-gradient {
+  background: linear-gradient(135deg, #d62300, #ff5722);
+}
+
+.pizza-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+  transition: all 0.3s ease;
+}
+
+.pizza-card:hover {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.pizza-button {
+  background: #d62300 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  transition: all 0.3s ease !important;
+}
+
+.pizza-button:hover {
+  background: #b71c1c !important;
+  transform: scale(1.03);
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #d62300;
+  margin-bottom: 1rem;
+}

@@ -1,0 +1,93 @@
+footer {
+  background:
+    linear-gradient(135deg, #111111, #1b1b1b);
+
+  color: white;
+
+  padding: 4rem 2rem 2rem;
+
+  border-top: 4px solid #EE3124;
+
+  box-shadow: 0 -5px 25px rgba(0,0,0,.3);
+}
+
+/* CONTENEDOR */
+
+.footer-container {
+  max-width: 1300px;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 3rem;
+}
+
+/* TÍTULOS */
+
+.footer-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+
+  margin-bottom: 1rem;
+
+  color: #EE3124;
+}
+
+/* LINKS */
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+
+  gap: .9rem;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,.85);
+
+  text-decoration: none;
+
+  transition: all .3s ease;
+}
+
+.footer-links a:hover {
+  color: #EE3124;
+
+  transform: translateX(5px);
+}
+
+/* CONTACTO */
+
+.contact-item {
+  display: flex;
+  align-items: center;
+
+  gap: .8rem;
+
+  margin-bottom: 1rem;
+
+  color: rgba(255,255,255,.9);
+}
+
+.contact-item i {
+  color: #EE3124;
+}
+
+/* COPYRIGHT */
+
+.copyright {
+  text-align: center;
+
+  margin-top: 3rem;
+
+  padding-top: 1.5rem;
+
+  border-top: 1px solid rgba(255,255,255,.12);
+
+  color: rgba(255,255,255,.6);
+
+  font-size: .95rem;
+}

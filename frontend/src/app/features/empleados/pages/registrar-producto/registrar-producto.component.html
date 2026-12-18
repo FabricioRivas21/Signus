@@ -1,0 +1,101 @@
+<p-toast></p-toast>
+<p-card class="shadow-lg max-w-xl mx-auto">
+  <ng-template pTemplate="header">
+    <h2 class="text-5xl font-extrabold text-white p-4">Crear Producto</h2>
+  </ng-template>
+
+  <form #productoForm="ngForm" (ngSubmit)="crear(productoForm)" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-white mb-1">Nombre</label>
+      <input
+        pInputText
+        type="text"
+        [(ngModel)]="nombre"
+        name="nombre"
+        class="p-inputtext w-full"
+        placeholder="Ingrese el nombre del producto"
+        required
+      />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-white mb-1">Descripción</label>
+      <textarea
+        pInputTextarea
+        [(ngModel)]="descripcion"
+        name="descripcion"
+        rows="3"
+        class="w-full"
+        placeholder="Ingrese descripción"
+      ></textarea>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-white mb-1">Precio</label>
+      <input
+        pInputText
+        type="number"
+        [(ngModel)]="precio"
+        name="precio"
+        class="p-inputtext w-full"
+        placeholder="Ingrese el precio"
+        required
+      />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-white mb-1">Estado</label>
+      <p-select
+        [(ngModel)]="estado"
+        name="estado"
+        [options]="[
+          { label: 'Activo', value: true },
+          { label: 'Inactivo', value: false }
+        ]"
+        optionLabel="label"
+         optionValue="value"
+        placeholder="Seleccione un estado"
+        class="w-full"
+      ></p-select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-white mb-1">Imagen</label>
+      <input
+        #fileInput
+        type="file"
+        accept="image/*"
+        (change)="onFile($event)"
+        hidden
+      />
+      <button
+        type="button"
+        pButton
+        label="Seleccionar archivo"
+        (click)="fileInput.click()"
+      ></button>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-white mb-1">Categoría</label>
+      <p-select
+        [(ngModel)]="categoriaSeleccionadaId"
+        name="categoria"
+        [options]="categoriasDropdown"
+        placeholder="Seleccione una categoría"
+        class="w-full"
+        required
+      ></p-select>
+    </div>
+
+    <div class="text-right">
+      <button
+        pButton
+        type="submit"
+        class="p-button p-button-success w-full"
+      >
+        Crear Producto
+      </button>
+    </div>
+  </form>
+</p-card>

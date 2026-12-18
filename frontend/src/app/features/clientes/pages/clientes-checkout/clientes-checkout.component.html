@@ -1,0 +1,271 @@
+<div class="max-w-4xl mx-auto p-6">
+
+  <h1 class="text-2xl font-bold mb-4">Checkout</h1>
+
+  <div *ngIf="loading" class="flex justify-center items-center py-6">
+    <p-progressSpinner></p-progressSpinner>
+  </div>
+
+  <div *ngIf="!loading">
+
+    <div class="border rounded-lg shadow-md p-4 mb-6 bg-white">
+
+      <h2 class="text-xl font-semibold mb-4 text-gray-800">
+        Resumen de compra
+      </h2>
+
+      <div class="space-y-4">
+
+        <div
+          *ngFor="let d of detalles"
+          class="flex items-center gap-4 border-b pb-4 last:border-b-0">
+
+          <img
+            [src]="d.producto?.imagen || 'https://via.placeholder.com/80'"
+            alt="{{ d.producto?.nombre }}"
+            class="w-16 h-16 object-cover rounded-lg border"
+          />
+
+          <div class="flex-1">
+            <h3 class="text-gray-800 font-semibold">
+              {{ d.producto?.nombre }}
+            </h3>
+
+            <p class="text-sm text-gray-500">
+              Cantidad: {{ d.cantidad }}
+            </p>
+
+            <p class="text-sm text-gray-500">
+              Precio unitario: S/. {{ d.precioUnitario }}
+            </p>
+          </div>
+
+          <div class="text-right">
+            <p class="text-lg font-bold text-gray-800">
+              S/. {{ d.subtotal }}
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="total-box">
+        Total: S/. {{ total }}
+      </div>
+
+    </div>
+
+
+    <div class="border rounded-lg shadow-md p-4 mb-6 bg-white">
+
+      <h2 class="text-xl font-semibold mb-4 text-gray-800">
+        Datos de envío
+      </h2>
+
+      <button
+        pButton
+        label="Cargar datos del envío según mi perfil"
+        icon="pi pi-user"
+        class="p-button-secondary mb-6 w-full"
+        (click)="cargarDatosCliente()">
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div>
+          <label>Nombres</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="form.nombres">
+        </div>
+
+        <div>
+          <label>Apellidos</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="form.apellidos">
+        </div>
+
+        <div>
+          <label>DNI</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="form.dni">
+        </div>
+
+        <div>
+          <label>Teléfono</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="form.telefono">
+        </div>
+
+        <div class="md:col-span-2">
+          <label>Dirección</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="form.direccion">
+        </div>
+
+        <div>
+          <label>Departamento</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="form.departamento">
+        </div>
+
+        <div>
+          <label>Provincia</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="form.provincia">
+        </div>
+
+        <div>
+          <label>Distrito</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="form.distrito">
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="border rounded-lg shadow-md p-4 mb-6 bg-white">
+
+      <h2 class="text-xl font-semibold mb-4 text-gray-800">
+        Forma de entrega
+      </h2>
+
+      <div class="grid grid-cols-1 gap-4">
+
+        <div
+          class="border rounded p-4 flex items-center gap-4 cursor-pointer hover:shadow-md transition-shadow"
+          [ngClass]="{
+            'border-red-500 bg-red-50': form.tipoEnvio === 'ESTANDAR'
+          }"
+          (click)="form.tipoEnvio = 'ESTANDAR'">
+
+          <p-radioButton
+            name="tipoEnvio"
+            value="ESTANDAR"
+            [(ngModel)]="form.tipoEnvio">
+          </p-radioButton>
+
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold">
+              Envío Estándar
+            </h3>
+
+            <p class="text-sm text-gray-500">
+              Entrega en 3-7 días hábiles
+            </p>
+          </div>
+
+          <div class="text-right">
+            <p class="text-lg font-bold">
+              Gratis
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="border rounded-lg shadow-md p-4 mb-6 bg-white">
+
+      <h2 class="text-xl font-semibold mb-4 text-gray-800">
+        Datos de pago
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div>
+          <label>Nombre</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="formPago.nombre">
+        </div>
+
+        <div>
+          <label>Apellido</label>
+          <input
+            pInputText
+            type="text"
+            class="p-inputtext w-full"
+            [(ngModel)]="formPago.apellido">
+        </div>
+
+        <div class="md:col-span-2">
+          <label>Número de tarjeta</label>
+          <input
+            pInputText
+            type="text"
+            maxlength="16"
+            class="p-inputtext w-full"
+            [(ngModel)]="formPago.numeroTarjeta">
+        </div>
+
+        <div>
+          <label>CVV</label>
+          <input
+            pInputText
+            type="password"
+            maxlength="3"
+            class="p-inputtext w-full"
+            [(ngModel)]="formPago.cvv">
+        </div>
+
+        <div>
+          <label>Fecha de vencimiento</label>
+          <input
+            pInputText
+            type="text"
+            maxlength="5"
+            placeholder="MM/YY"
+            class="p-inputtext w-full"
+            [(ngModel)]="formPago.fechaVencimiento">
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <button
+      pButton
+      label="Confirmar pedido"
+      icon="pi pi-check"
+      class="w-full p-button-success"
+      (click)="confirmarPedido()">
+    </button>
+
+  </div>
+
+</div>
+
+<p-toast></p-toast>

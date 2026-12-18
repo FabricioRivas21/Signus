@@ -1,0 +1,193 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #fff8f0;
+  padding: 2rem;
+}
+
+/* CONTENEDOR */
+
+.max-w-2xl {
+  max-width: 900px !important;
+}
+
+/* CARD */
+
+::ng-deep .p-card {
+  background: #ffffff !important;
+  color: #111111 !important;
+
+  border-radius: 24px !important;
+
+  border: none !important;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+
+  overflow: hidden;
+}
+
+::ng-deep .p-card-header {
+  background: #ffffff !important;
+}
+
+::ng-deep .p-card-content {
+  background: #ffffff !important;
+  padding: 2rem !important;
+}
+
+/* TITULO */
+
+h2 {
+  color: #EE3124 !important;
+
+  font-size: 2rem !important;
+
+  font-weight: 800 !important;
+
+  text-align: center;
+
+  margin: 1rem 0 2rem 0;
+}
+
+/* LABELS */
+
+label {
+  display: block;
+
+  margin-bottom: 0.5rem;
+
+  color: #333333 !important;
+
+  font-weight: 600;
+}
+
+/* CAMPOS */
+
+.mb-4 {
+  margin-bottom: 1.2rem !important;
+}
+
+/* INPUTS */
+
+::ng-deep .p-inputtext,
+input {
+  width: 100% !important;
+
+  background: #ffffff !important;
+
+  color: #111111 !important;
+
+  border: 1px solid #dcdcdc !important;
+
+  border-radius: 12px !important;
+
+  padding: 0.9rem !important;
+
+  transition: all 0.3s ease;
+}
+
+::ng-deep .p-inputtext:hover {
+  border-color: #EE3124 !important;
+}
+
+::ng-deep .p-inputtext:focus {
+  border-color: #EE3124 !important;
+
+  box-shadow: 0 0 0 3px rgba(238, 49, 36, 0.15) !important;
+}
+
+/* INPUTS DESHABILITADOS */
+
+::ng-deep .p-inputtext:disabled {
+  background: #f5f5f5 !important;
+
+  color: #666666 !important;
+
+  opacity: 1 !important;
+}
+
+/* BOTON EDITAR */
+
+::ng-deep .p-button-primary {
+  background: #EE3124 !important;
+
+  border: none !important;
+
+  border-radius: 14px !important;
+
+  padding: 1rem !important;
+
+  font-weight: 700 !important;
+}
+
+::ng-deep .p-button-primary:hover {
+  background: #c6281b !important;
+}
+
+/* BOTON GUARDAR */
+
+::ng-deep .p-button-success {
+  background: #EE3124 !important;
+
+  border: none !important;
+
+  border-radius: 14px !important;
+
+  padding: 1rem !important;
+
+  font-weight: 700 !important;
+}
+
+::ng-deep .p-button-success:hover {
+  background: #c6281b !important;
+}
+
+/* BOTON CANCELAR */
+
+::ng-deep .p-button-secondary {
+  background: white !important;
+
+  color: #EE3124 !important;
+
+  border: 2px solid #EE3124 !important;
+
+  border-radius: 14px !important;
+
+  padding: 1rem !important;
+
+  font-weight: 700 !important;
+}
+
+::ng-deep .p-button-secondary:hover {
+  background: #EE3124 !important;
+
+  color: white !important;
+}
+
+/* BOTONES GUARDAR/CANCELAR */
+
+.flex.gap-4 {
+  margin-top: 1rem;
+}
+
+/* SPINNER */
+
+::ng-deep .p-progress-spinner-circle {
+  stroke: #EE3124 !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  :host {
+    padding: 1rem;
+  }
+
+  h2 {
+    font-size: 1.6rem !important;
+  }
+
+  .flex.gap-4 {
+    flex-direction: column;
+  }
+}

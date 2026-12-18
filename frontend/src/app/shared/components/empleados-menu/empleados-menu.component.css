@@ -1,0 +1,175 @@
+:host {
+  display: block;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 280px;
+
+  min-height: 100vh;
+
+  background:
+    linear-gradient(180deg, #111111, #1f1f1f);
+
+  padding: 2rem 1.2rem;
+
+  box-shadow: 10px 0 35px rgba(0,0,0,.25);
+
+  border-right: 1px solid rgba(255,255,255,.05);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* EFECTO ROJO */
+
+.sidebar::before {
+  content: '';
+
+  position: absolute;
+
+  top: -100px;
+  right: -100px;
+
+  width: 220px;
+  height: 220px;
+
+  background: rgba(238,49,36,.2);
+
+  border-radius: 50%;
+
+  filter: blur(80px);
+}
+
+/* LOGO */
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+
+  gap: 1rem;
+
+  margin-bottom: 3rem;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* CÍRCULO */
+
+.logo-circle {
+  width: 60px;
+  height: 60px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(135deg, #EE3124, #ff5a4f);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 1.8rem;
+
+  box-shadow: 0 10px 25px rgba(238,49,36,.3);
+}
+
+/* TEXTOS */
+
+.sidebar-logo h2 {
+  color: white;
+
+  font-size: 1.4rem;
+  font-weight: 800;
+
+  margin: 0;
+}
+
+.sidebar-logo span {
+  color: rgba(255,255,255,.6);
+
+  font-size: .9rem;
+}
+
+/* PANEL MENU */
+
+::ng-deep .p-panelmenu {
+  background: transparent !important;
+
+  border: none !important;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* ITEMS */
+
+::ng-deep .p-panelmenu .p-panelmenu-header-link {
+  background: rgba(255,255,255,.04) !important;
+
+  border: none !important;
+
+  border-radius: 16px !important;
+
+  color: white !important;
+
+  margin-bottom: .7rem;
+
+  transition: all .3s ease;
+}
+
+/* HOVER */
+
+::ng-deep .p-panelmenu .p-panelmenu-header-link:hover {
+  background: rgba(238,49,36,.18) !important;
+
+  transform: translateX(5px);
+}
+
+/* ICONOS */
+
+::ng-deep .p-menuitem-icon {
+  color: #EE3124 !important;
+}
+
+/* SUBMENÚ */
+
+::ng-deep .p-submenu-list {
+  background: transparent !important;
+
+  padding-left: .8rem;
+}
+
+::ng-deep .p-menuitem-link {
+  border-radius: 12px !important;
+
+  color: rgba(255,255,255,.85) !important;
+
+  transition: all .3s ease;
+}
+
+::ng-deep .p-menuitem-link:hover {
+  background: rgba(255,255,255,.06) !important;
+
+  transform: translateX(4px);
+}
+
+/* FOOTER */
+
+.sidebar-footer {
+  position: absolute;
+
+  bottom: 20px;
+  left: 0;
+
+  width: 100%;
+
+  text-align: center;
+
+  color: rgba(255,255,255,.4);
+
+  font-size: .85rem;
+}

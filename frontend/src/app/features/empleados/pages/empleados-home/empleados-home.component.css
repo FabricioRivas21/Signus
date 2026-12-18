@@ -1,0 +1,356 @@
+:host {
+  display: block;
+}
+
+/* FONDO */
+
+.employee-page {
+  position: relative;
+
+  padding: 2rem;
+
+  min-height: 100vh;
+
+  background:
+    linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+    url("https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1600");
+
+  background-size: cover;
+  background-position: center;
+}
+
+.bg-glow {
+  position: absolute;
+
+  width: 400px;
+  height: 400px;
+
+  background: #EE3124;
+
+  filter: blur(180px);
+
+  opacity: .25;
+
+  top: 50px;
+  left: 50px;
+}
+
+/* BIENVENIDA */
+
+.welcome-banner {
+  text-align: center;
+
+  margin-bottom: 2rem;
+
+  color: white;
+
+  animation: fadeUp .8s ease;
+}
+
+.welcome-banner h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.welcome-banner p {
+  opacity: .85;
+}
+
+/* CARD PERFIL */
+
+.employee-card {
+  max-width: 1000px;
+
+  margin: auto;
+
+  border-radius: 25px !important;
+
+  background: rgba(255,255,255,.12) !important;
+
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,.15);
+
+  box-shadow: 0 15px 40px rgba(0,0,0,.3);
+}
+
+.employee-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 1.5rem;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 2.5rem;
+
+  background: #EE3124;
+}
+
+.employee-header h2 {
+  color: white;
+  margin: 0;
+}
+
+.employee-header span {
+  color: #ffd8d5;
+}
+
+/* INFO */
+
+.employee-info {
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+
+  gap: 1rem;
+
+  padding: 1.5rem;
+}
+
+.info-item {
+  background: rgba(255,255,255,.1);
+
+  border-radius: 16px;
+
+  padding: 1rem;
+
+  color: white;
+}
+
+.info-item span {
+  display: block;
+
+  color: #ffd8d5;
+
+  margin-bottom: .5rem;
+}
+
+.info-item p {
+  margin: 0;
+
+  font-weight: 600;
+}
+
+/* ESTADÍSTICAS */
+
+.stats-section {
+  max-width: 1200px;
+
+  margin: 2rem auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+
+  gap: 1rem;
+}
+
+.stat-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  padding: 1.5rem;
+
+  border-radius: 20px;
+
+  color: white;
+
+  transition: .3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.red {
+  background: #EE3124;
+}
+
+.dark {
+  background: #1f1f1f;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+}
+
+.stat-card h3 {
+  margin: 0;
+
+  font-size: 1.8rem;
+}
+
+.stat-card p {
+  margin: 0;
+}
+
+/* PEDIDOS */
+
+.orders-panel {
+  max-width: 1200px;
+
+  margin: 2rem auto;
+
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 2rem;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+
+.orders-panel h2 {
+  margin-bottom: 1.5rem;
+}
+
+.order-item {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 1rem;
+
+  border-bottom: 1px solid #eee;
+
+  transition: .2s;
+}
+
+.order-item:hover {
+  background: #f9f9f9;
+}
+
+.status {
+  padding: .5rem 1rem;
+
+  border-radius: 20px;
+
+  font-size: .85rem;
+
+  font-weight: 700;
+}
+
+.preparing {
+  background: #fff4d6;
+  color: #b37b00;
+}
+
+.delivery {
+  background: #dff4ff;
+  color: #0066b3;
+}
+
+.completed {
+  background: #d9ffe0;
+  color: #0b8d2d;
+}
+
+/* CHART */
+
+.chart-panel {
+  max-width: 1200px;
+
+  margin: 2rem auto;
+
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 2rem;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.1);
+}
+
+.chart-panel h2 {
+  margin-bottom: 1rem;
+}
+
+/* LOADING */
+
+.loading {
+  text-align: center;
+
+  padding: 2rem;
+
+  color: white;
+
+  font-size: 1.2rem;
+}
+
+/* ANIMACIÓN */
+
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+.chart-panel {
+
+  max-width: 1200px;
+
+  margin: 2rem auto;
+
+  background: white;
+
+  border-radius: 24px;
+
+  padding: 2rem;
+
+  box-shadow: 0 15px 35px rgba(0,0,0,.12);
+
+}
+
+.chart-panel h2 {
+
+  margin-bottom: 1.5rem;
+
+  color: #1f1f1f;
+
+  font-size: 1.5rem;
+
+  font-weight: 700;
+
+}
+
+.chart-wrapper {
+
+  height: 450px;
+
+}
+.employee-card ::ng-deep .p-card {
+  background: rgba(255,255,255,.12) !important;
+  backdrop-filter: blur(18px);
+  color: white;
+}
+
+.employee-card ::ng-deep .p-card-content {
+  color: white;
+}
+
+.employee-card ::ng-deep .p-card-body {
+  color: white;
+}

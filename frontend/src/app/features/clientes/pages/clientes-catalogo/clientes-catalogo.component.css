@@ -1,0 +1,38 @@
+:host {
+  display: block;
+  background: #fff8f0;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.catalog-title {
+  font-size: 2.5rem;
+  color: #d62300;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,.1);
+  transition: all .3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-price {
+  color: #d62300;
+  font-size: 1.5rem;
+  font-weight: 700;
+}

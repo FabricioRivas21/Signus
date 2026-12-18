@@ -1,0 +1,240 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #fff8f0;
+  padding: 2rem;
+}
+
+/* CONTENEDOR */
+
+.max-w-4xl {
+  max-width: 1200px !important;
+}
+
+/* TITULO */
+
+h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #EE3124;
+}
+
+/* CARDS */
+
+.border.rounded-lg {
+  border: none !important;
+  border-radius: 28px !important;
+  background: white !important;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, .08);
+  padding: 2rem !important;
+  transition: all .3s ease;
+}
+
+.border.rounded-lg:hover {
+  transform: translateY(-3px);
+}
+
+/* SUBTITULOS */
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #EE3124 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* PRODUCTOS */
+
+.border-b {
+  border-color: rgba(0, 0, 0, .08) !important;
+  padding-bottom: 1rem;
+  transition: .3s;
+}
+
+.border-b:hover {
+  background: rgba(238, 49, 36, .03);
+  border-radius: 12px;
+}
+
+/* IMAGENES */
+
+img {
+  border-radius: 18px;
+  transition: transform .3s ease;
+}
+
+img:hover {
+  transform: scale(1.05);
+}
+
+/* INPUTS */
+
+input,
+.p-inputtext {
+  border-radius: 16px !important;
+  border: 2px solid transparent !important;
+  padding: 1rem !important;
+  transition: all .3s ease;
+  background: #f8f8f8 !important;
+
+  /* SOLUCION TEXTO BLANCO */
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+input:hover,
+.p-inputtext:hover {
+  background: #f3f3f3 !important;
+}
+
+input:focus,
+.p-inputtext:focus {
+  background: white !important;
+  border-color: #EE3124 !important;
+  box-shadow: 0 0 0 4px rgba(238, 49, 36, .15) !important;
+
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+input::placeholder,
+.p-inputtext::placeholder {
+  color: #777777 !important;
+}
+
+/* FORZAR TEXTO NEGRO EN PRIMENG */
+
+::ng-deep .p-inputtext {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+::ng-deep .p-inputtext:enabled:focus {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+
+/* LABELS */
+
+label {
+  font-weight: 600;
+  color: #333;
+}
+
+/* RADIO BUTTON */
+
+::ng-deep .p-radiobutton .p-radiobutton-box.p-highlight {
+  background: #EE3124 !important;
+  border-color: #EE3124 !important;
+}
+
+/* OPCION ENVIO */
+
+.cursor-pointer {
+  transition: all .3s ease;
+}
+
+.cursor-pointer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+}
+
+/* BOTON SECUNDARIO */
+
+::ng-deep .p-button-secondary {
+  background: white !important;
+  color: #EE3124 !important;
+  border: 2px solid #EE3124 !important;
+  border-radius: 14px !important;
+  font-weight: 700 !important;
+}
+
+::ng-deep .p-button-secondary:hover {
+  background: #EE3124 !important;
+  color: white !important;
+}
+
+/* BOTONES ROJOS */
+
+::ng-deep .p-button-success {
+  background: #EE3124 !important;
+  border: none !important;
+  border-radius: 16px !important;
+  font-weight: 700 !important;
+  transition: all .3s ease;
+}
+
+::ng-deep .p-button-success:hover {
+  background: #c6281b !important;
+  transform: scale(1.03);
+}
+
+/* TOTAL */
+
+.total-box {
+  background: linear-gradient(
+    135deg,
+    #EE3124,
+    #ff5b4d
+  );
+
+  color: white;
+
+  padding: 1rem 1.5rem;
+
+  border-radius: 18px;
+
+  margin-top: 1.5rem;
+
+  text-align: right;
+
+  font-size: 1.5rem;
+
+  font-weight: 800;
+
+  box-shadow: 0 10px 25px rgba(238, 49, 36, .25);
+}
+
+/* BOTON FINAL */
+
+.w-full.p-button-success {
+  padding: 1.4rem !important;
+  font-size: 1.2rem !important;
+  border-radius: 18px !important;
+  box-shadow: 0 15px 30px rgba(238, 49, 36, .3);
+}
+
+/* LOADING */
+
+::ng-deep .p-progress-spinner-circle {
+  stroke: #EE3124 !important;
+}
+
+/* SCROLL */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  :host {
+    padding: 1rem;
+  }
+
+  .border.rounded-lg {
+    padding: 1.2rem !important;
+  }
+
+  .total-box {
+    font-size: 1.2rem;
+  }
+}

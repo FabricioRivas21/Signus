@@ -1,0 +1,43 @@
+:host ::ng-deep .p-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+:host ::ng-deep .p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+:host ::ng-deep .p-card .p-card-body {
+  background: white;
+}
+
+:host ::ng-deep .p-card img {
+  border-radius: 12px;
+}
+
+h2 {
+  color: #111827;
+  font-weight: 700;
+}
+
+h3 {
+  color: #e53935;
+  font-weight: bold;
+}
+
+p {
+  color: #6b7280;
+}
+
+:host ::ng-deep .p-button {
+  background: #10b981;
+  border: none;
+}
+
+:host ::ng-deep .p-button:hover {
+  background: #059669;
+}
