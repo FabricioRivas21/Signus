@@ -4,6 +4,10 @@ Sistema web de ventas e inventario para una pizzería: tienda en línea para cli
 
 > Proyecto académico desarrollado en equipo en la Universidad Privada del Norte (UPN).
 
+## Mi participación
+
+Desarrollé la mayor parte del sistema, tanto el backend como el frontend: el modelo de datos, la API REST, la seguridad con JWT y roles, y las pantallas de la tienda y del panel interno.
+
 ## Funcionalidades
 
 **Clientes (tienda en línea)**
